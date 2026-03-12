@@ -1,5 +1,6 @@
 package example.exercise0104.dto;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -30,4 +31,10 @@ public class StudentDTO {
     // Bài 3
     @Pattern(regexp = "^SV\\d{4}$",message = "Mã sinh viên phải bắt đầu bằng chứ 'SV', và theo sau là 4 chữ số(VD: SV0001)")
     private String studentCode;
+
+    // Bài 5
+    @NotNull(message = "Thông tin phụ huynh là bắt buộc")
+    @Valid
+    private ParentDTO parent;
+
 }
